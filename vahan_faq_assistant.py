@@ -1,12 +1,12 @@
 import streamlit as st
 import fitz  # PyMuPDF
-import openai
+from openai import OpenAI
 import os
-
-openai.api_key = st.secrets["OPENAI_API_KEY"]
 
 st.set_page_config(page_title="Vahan FAQ Assistant")
 st.title("📄 Vahan Internal FAQ Assistant")
+
+client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 
 uploaded_file = st.file_uploader("Upload your HR Policy PDF", type="pdf")
 
@@ -27,12 +27,12 @@ if uploaded_file:
         Question: {question}
         Answer:"""
 
-        response = openai.ChatCompletion.create(
+        response = client.chat.completions.create(
             model="gpt-3.5-turbo",
             messages=[{"role": "user", "content": prompt}],
-            temperature=0
+            temperature=0,
         )
 
-        answer = response['choices'][0]['message']['content']
+        answer = response.choices[0].message.content
         st.markdown("### ✅ Answer:")
         st.write(answer)
