@@ -2,10 +2,8 @@ import streamlit as st
 import fitz  # PyMuPDF
 import openai
 import os
-from dotenv import load_dotenv
 
-load_dotenv()
-openai.api_key = os.getenv("OPENAI_API_KEY")
+openai.api_key = st.secrets["OPENAI_API_KEY"]
 
 st.set_page_config(page_title="Vahan FAQ Assistant")
 st.title("📄 Vahan Internal FAQ Assistant")
